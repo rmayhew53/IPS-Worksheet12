@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Playground 12</title>
+    <!-- Use Tailwind CSS for a modern, responsive design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Import Pyodide for running Python in the browser -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+    <style>
+        /* Custom CSS for a clean, centered layout */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 2rem;
+        }
+        .code-editor {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #000000; /* Black */
+            color: #e2e8f0; /* text-gray-200 */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+        }
+        .output-box {
+            background-color: #1a202c; /* bg-gray-900 */
+            color: #a0aec0; /* text-gray-400 */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            white-space: pre-wrap;
+            min-height: 50px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="container bg-white shadow-xl rounded-2xl my-8">
+
+        <!-- Header and Introduction -->
+        <header class="text-center p-6 border-b border-gray-200">
+            <h1 class="text-4xl font-bold text-gray-800">Python Playground 12</h1>
+            <h2 class="text-2xl font-semibold text-gray-600 mt-2">Final Project: Build Your Own Game</h2>
+            <p class="text-gray-500 mt-4">
+                Welcome to project week! It's time to combine everything you've learned about probability and Python to design and code your own simple game of chance.
+            </p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="p-6">
+
+            <!-- Part 1: Project Overview & Example -->
+            <div class="bg-gray-50 p-6 rounded-lg mb-6 border border-gray-200">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Part 1: Project Overview & Example</h4>
+                <p class="text-gray-700 mb-4">Your goal is to create a simple, text-based game of chance. It should have clear rules, use randomization, and print the outcome to the user. Below is a complete example of a "High-Low" dice game to inspire you and show how the different parts work together.</p>
+                <div class="code-editor">
+                    <textarea id="code1" class="w-full h-80 bg-transparent text-gray-200 border-none outline-none resize-none" readonly>import random
+
+def play_high_low():
+    """
+    Plays one round of the High-Low dice game.
+    """
+    # --- 1. Get a random number (the outcome) ---
+    die_roll = random.randint(1, 12)
+    
+    print("--- Welcome to High-Low! ---")
+    print("I rolled a 12-sided die.")
+    
+    # --- 2. Use a conditional (if/elif/else) to determine the result ---
+    if die_roll >= 9:
+        result = "High"
+        print(f"The roll was {die_roll}. That's a HIGH roll!")
+    elif die_roll <= 4:
+        result = "Low"
+        print(f"The roll was {die_roll}. That's a LOW roll!")
+    else:
+        result = "Neutral"
+        print(f"The roll was {die_roll}. That's a neutral roll.")
+        
+    # --- 3. Return the outcome ---
+    return result
+
+# --- Main part of the program ---
+# This is where the game is actually started by calling the function.
+final_outcome = play_high_low()
+print(f"\nFinal outcome for this round: {final_outcome}")
+</textarea>
+                </div>
+                <div class="flex justify-end mt-4">
+                    <button id="runCode1" class="px-6 py-2 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors">Run Example Game</button>
+                </div>
+                <div class="mt-4">
+                    <p class="font-semibold text-gray-800">Output:</p>
+                    <pre id="output1" class="output-box"></pre>
+                </div>
+            </div>
+
+            <!-- Part 2: Your Project Plan -->
+            <div class="bg-gray-50 p-6 rounded-lg mb-6 border border-gray-200">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Part 2: Your Project Plan</h4>
+                <p class="text-gray-700 mb-4">Refer to your "Printable 21: Project Plan" worksheet. Copy your plan for the game's rules, probability, and functions into the text box below. This will be your guide as you code.</p>
+                <div class="bg-white p-4 rounded-lg border border-gray-300">
+                    <textarea id="answer2" class="w-full mt-2 p-2 border border-gray-300 rounded-lg h-64" placeholder="Paste your project plan here...&#10;&#10;1. GAME NAME & RULES:&#10;   (e.g., Coin Flip Challenge. Player guesses Heads or Tails. If they are right, they win $1. If they are wrong, they lose $1.)&#10;&#10;2. PROBABILITY:&#10;   (e.g., P(Win) = 0.5, P(Loss) = 0.5. Expected Value = (0.5 * 1) + (0.5 * -1) = $0. It's a fair game.)&#10;&#10;3. FUNCTIONS NEEDED:&#10;   (e.g., A main `play_game()` function. Maybe a `get_player_guess()` function.)"></textarea>
+                </div>
+            </div>
+
+            <!-- Part 3: Project Sandbox -->
+            <div class="bg-gray-50 p-6 rounded-lg mb-6 border border-gray-200">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Part 3: Project Sandbox</h4>
+                <p class="text-gray-700 mb-4">This is your space to code! Use the editor below to write and test your final project. You can run your code as many times as you like to debug it. Refer to your plan and the example game as you build.</p>
+                <div class="code-editor">
+                    <textarea id="code3" class="w-full h-96 bg-transparent text-gray-200 border-none outline-none resize-none"># --- 1. Import necessary modules (like 'random') ---
+
+
+# --- 2. Define your functions here ---
+# It's a good idea to have a main function that runs your game.
+# def play_my_game():
+#     # Your game logic here
+#     pass
+
+
+# --- 3. Start your game ---
+# Call your main function to begin the game.
+# play_my_game()
+
+print("Welcome to my game! (Start coding here)")
+</textarea>
+                </div>
+                <div class="flex justify-end mt-4">
+                    <button id="runCode3" class="px-6 py-2 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors">Run My Project</button>
+                </div>
+                <div class="mt-4">
+                    <p class="font-semibold text-gray-800">My Game's Output:</p>
+                    <pre id="output3" class="output-box"></pre>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let pyodide;
+        let isPyodideReady = false;
+
+        // --- Pyodide Setup ---
+        const runCode1Button = document.getElementById('runCode1');
+        const code1Textarea = document.getElementById('code1');
+        const output1Pre = document.getElementById('output1');
+        const runCode3Button = document.getElementById('runCode3');
+        const code3Textarea = document.getElementById('code3');
+        const output3Pre = document.getElementById('output3');
+
+        async function loadPyodideAndSetButtons() {
+            const outputs = [output1Pre, output3Pre];
+            outputs.forEach(o => o.textContent = 'Loading Python interpreter...');
+            const buttons = [runCode1Button, runCode3Button];
+            buttons.forEach(b => b.disabled = true);
+
+            try {
+                pyodide = await loadPyodide();
+                isPyodideReady = true;
+                outputs.forEach(o => o.textContent = 'Python interpreter loaded. Ready to run code!');
+            } catch (error) {
+                console.error("Pyodide loading failed:", error);
+                outputs.forEach(o => o.textContent = 'Failed to load Python. Please refresh the page.');
+            } finally {
+                buttons.forEach(b => b.disabled = false);
+            }
+        }
+
+        runCode1Button.addEventListener('click', () => runPythonCode(code1Textarea.value, output1Pre));
+        runCode3Button.addEventListener('click', () => runPythonCode(code3Textarea.value, output3Pre));
+
+        async function runPythonCode(code, outputElement) {
+            outputElement.textContent = 'Running...';
+            if (!isPyodideReady) {
+                outputElement.textContent = 'Pyodide is not loaded yet.';
+                return;
+            }
+            try {
+                await pyodide.runPythonAsync(`
+import sys, io
+sys.stdout = io.StringIO()
+                `);
+                await pyodide.runPythonAsync(code);
+                let output = await pyodide.runPythonAsync("sys.stdout.getvalue()");
+                outputElement.textContent = output;
+            } catch (error) {
+                let errorMessage = await pyodide.runPythonAsync("sys.stdout.getvalue()");
+                outputElement.textContent = `Error:\n${error}\n\nPython Output:\n${errorMessage}`;
+            } finally {
+                await pyodide.runPythonAsync("sys.stdout = sys.__stdout__");
+            }
+        }
+
+        window.onload = loadPyodideAndSetButtons;
+    </script>
+</body>
+</html>
